@@ -10,7 +10,9 @@ Alt: Install RUDIX http://code.google.com/p/rudix/
 
 All: Install developer tools, either from the OS X Install DVD or from Apple's website
 All: symlink include folder of OpenGL framework to /usr/local/include/GL (Unix programs have an easier time finding it this way)
-> % sudo ln -s /System/Library/Frameworks/OpenGL.framework/Versions/A/Headers/ /usr/local/include/GL
+
+    % sudo ln -s /System/Library/Frameworks/OpenGL.framework/Versions/A/Headers/ /usr/local/include/GL
+
 (you might need to create /usr/local/include/ first if you never built and installed anything from source! sudo mkdir -p /usr/local/include/)
 
 All: iTerm2
@@ -110,16 +112,16 @@ GCC-4.6+
 All: Pingus uses functions not present in Apples version of GCC (4.2.1)  Luckily GCC compiles cleanly on MacOS X.  Remember to intall the dependencies: gmp, mpc & mpfr.
 There is nothing special needed to compile GCC or its dependencies, just
 
-./configure && make && make install
+    ./configure && make && make install
 
 PINGUS
 
 Change nessecary for mac are still in GIT
 
-git clone https://code.google.com/p/pingus/
+    git clone https://code.google.com/p/pingus/
 
-scons
+    scons
 
 MAKING AN APP BUNDLE
 
-./bundle\_mac.sh
+    ./bundle\_mac.sh

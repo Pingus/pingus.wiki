@@ -1,49 +1,11 @@
-Release Checklist:
-~~~~~~~~~~~~~~~~~~
-
-- make sure all important strings are translatable
-
-- run ./extract-po.sh && ./update-po.sh
-
-- make sure that the game still runs after "make install"
-
-- check NEWS, README, INSTALL.*
-
-- remove log_tmp()
-
-- check that 'extra' and 'test' build
-
-Make a release:
-~~~~~~~~~~~~~~~
-
-cd data/po/
-./extract-po.sh
-./update-po.sh
-
-VERSION="$(cat VERSION)"
-TAG="v${VERSION}"
-git tag -s "${TAG}" -m "pingus ${TAG}" 
-
-# Normal Source
-git archive --format=tar --prefix="pingus-${VERSION}/" ${TAG} | bzip2 -c > /tmp/pingus-${VERSION}.tar.bz2
-
-git push --tags
-
-
-Stuff to do at all times:
-~~~~~~~~~~~~~~~~~~~~~~~~~
-
-- grep for all the FIXME's and '#if 0' and find those that might be
-  important, add what you find to this TODO
-
 Roadmap for 0.7.5
 =================
 
 * add option for demo recording to option menu
 
-
+
 Editor
-======
+------
 
 * get rid of time completely? maybe not, but don't use it in any of the official levels
 
@@ -54,8 +16,8 @@ Editor
 
 * document all new keyboard shortcuts
 
-Roadmap for Pingus 0.8.0:
-~~~~~~~~~~~~~~~~~~~~~~~~~
+Roadmap for Pingus 0.8.0
+------------------------
 
 * use better checksum algorithm (sha1, md5, etc.)
 
@@ -77,7 +39,7 @@ Roadmap for Pingus 0.8.0:
 
 
 Code Cleanup
-============
+------------
 
 * add check for OpenGL
 
@@ -92,7 +54,7 @@ Code Cleanup
 
 
 Cleanup engine/ from pingus/ dependencies
-=========================================
+-----------------------------------------
 
 * pingus/fps_counter.hpp move to engine (needs pingus/fonts.hpp, could
   be solved by either setting the Font manually or having a dedicated
@@ -114,7 +76,7 @@ Cleanup engine/ from pingus/ dependencies
 
 
 Beta Testing
-============
+------------
 
 * check that all levels (including playable/, testing/ and wip/)
   behave the same as in Pingus0.6
@@ -132,7 +94,7 @@ Beta Testing
 
 
 OLPC Issues
-===========
+-----------
 
 * performance goes down a lot with many Pingus -> Benchmark if its the
   drawing or collision detection (likely to many rectangles -> go
@@ -152,8 +114,8 @@ OLPC Issues
 * doesn't have FXX keys in non-fullscreen mode
 
 
-"Important" Stuff and Random Notes:
-===================================
+"Important" Stuff and Random Notes
+----------------------------------
 
 * map middle button to pause
 
@@ -264,7 +226,7 @@ OLPC Issues
 
 
 New Features
-============
+------------
 
 * split screen multiplayer
 
@@ -274,8 +236,8 @@ New Features
   Pingu
 
 
-Wishlist:
-=========
+Wishlist
+--------
 
 * levelset list should resize on window resize
 
@@ -293,8 +255,8 @@ Wishlist:
 * make option menu accessible from in-game (top/left corner)
 
 
-Animation and graphic issues:
-=============================
+Animation and graphic issues
+----------------------------
 
 * convert all Pingu animations to a proper indexed format so that
   palette swap can be used in multiplayer
@@ -320,8 +282,8 @@ Animation and graphic issues:
 * create jumper animation
 
 
-Bugs:
-=====
+Bugs
+----
 
 * GroundMap tiles are currently RGBA, while in reality they are just
   RGB with a colorkey, room for optimization
@@ -340,8 +302,8 @@ Bugs:
 * paint climber
 
 
-Unsorted:
-=========
+Unsorted
+--------
 
 * Font::draw() origin only works properly for left, right and center, breaks with multiline text
 
@@ -358,12 +320,12 @@ Unsorted:
 
 * pregenerate thumbnails for the editor, generating them takes to long (thumbnail loading takes long as well, need pack format)
 
-
-Roadmap for Pingus 0.7.3
-~~~~~~~~~~~~~~~~~~~~~~~~
 
-New Features:
-=============
+Roadmap for Pingus 0.7.3
+========================
+
+New Features
+------------
 
 * implement option menu (already started, not all options work yet)
 
@@ -379,8 +341,8 @@ New Features:
 * make climber attach to wall after jump
 
 
-Bugs:
-=====
+Bugs
+----
 
 * resource system needs a rewrite/implementation
 
@@ -389,15 +351,15 @@ Bugs:
   breaks just fine
 
 
-Wishlist Stuff:
-===============
+Wishlist Stuff
+--------------
 
 * Liquids/water is 32, others are 64, this is causing trouble with the
   collision map
 
 
-Undecided stuff:
-================
+Undecided stuff
+---------------
 
 * implemented input/ComboButton for Shift+Tab combinations
 
@@ -421,12 +383,12 @@ Undecided stuff:
 
 * nuke button is unclean, other buttons not so great either -> repaint
 
-
-Roadmap for Pingus Editor 0.7.3:
-~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
-Important:
-==========
+Roadmap for Pingus Editor 0.7.3
+===============================
+
+Important
+---------
 
 * remove support for obsolete tags: 
 
@@ -437,8 +399,8 @@ Important:
 * Pack some new levels: indiana
 
 
-Medium Important:
-=================
+Medium Important
+----------------
 
 * implement proper tmpfile Support (save tmp levels to ~/.pingus/tmp/
   for backup purpose in case of editor crash or so)
@@ -448,8 +410,8 @@ Medium Important:
 * show an error message if save fails
 
 
-Less Important:
-===============
+Less Important
+--------------
 
 * add ability to scale surfaces to the level editor and level format
 
@@ -464,9 +426,9 @@ Less Important:
 
 * write a color select widget (Hue, Saturation.Value)
 
-
-Older Stuff:
-~~~~~~~~~~~~
+
+Older Stuff
+-----------
 
 * seperate colmap and gfx remover surfaces for digger, miner, etc. would be nice
   the current ones don't work very good since the remove path is too smooth
@@ -499,7 +461,7 @@ Older Stuff:
 
 
 Missing Groundpieces
-====================
+--------------------
 
 Sortie Theme:
  - this theme needs 'normal' groundpieces which can be used to dig
@@ -507,8 +469,8 @@ Sortie Theme:
    vertical bars, which make building levels quite difficult
 
 
-Other Wishes:
-~~~~~~~~~~~~~
+Other Wishes
+------------
 * Water, Lava, Snake, Spike, Electric pits
 * Cursor follow mode
 * Pingus able to swim
@@ -521,4 +483,4 @@ Other Wishes:
 > ihn da wegzubekommen, muesste man ihn natuerlich sprengen (wie im
 > echten Leben *grins*).
 
-# EOF #
+

@@ -15,6 +15,24 @@ Roadmap for 0.8.0
   - fullscreen doesn't work
   - add GameController support
 
+* changes to the file format have broken the savegame support, fix that
+-> pingus-savegame contains a collection at the top level, should be
+   levels/level instead
+
+* remove all new, make them std::make_unique<>()
+
+* FileReader::parse_many(const Pathname& pathname) is broken, only
+  used by DemoFiles -> discard it, change demo format
+
+* test OverrideReaderMappings
+
+* touch-drag pie-menu to apply actions:
+- click&hold on pingu
+- menu pops up and game autopauses
+- drag mouse to action to apply
+
+* version the config directory?
+
 
 Roadmap for 0.7.5
 =================
